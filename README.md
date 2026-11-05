@@ -70,6 +70,69 @@ The evaluator scores metaphors/analogies and idioms separately and requires
 verbatim evidence. Automated labels may be wrong; inspect borderline cases.
 One response per cell gives only 0% or 100%, not a reliable model ranking.
 
+## Running with Claude Code (no API key)
+
+`run_experiment_claude.py` runs the same experiment files against Claude
+models through the Claude Code CLI on a logged-in subscription, so no
+Anthropic API key is needed. It writes the same run folder layout, reuses the
+rubric, judgment validation and summary code from `run_experiment.py`, and
+`json_to_data_report.py` picks the runs up unchanged.
+
+```bash
+claude --version          # needs Claude Code installed and logged in
+python run_experiment_claude.py
+python json_to_data_report.py
+```
+
+Settings sit at the top of the script like the OpenAI runner: `MODELS` takes
+Claude Code model aliases or full IDs (`sonnet`, `opus`, `haiku`,
+`claude-sonnet-5-5`), `JUDGE_MODEL` is also a Claude model, and `WORKERS` sets
+how many `claude` processes run at once (keep it small; the subscription
+rate-limits, and the run stops itself on an auth or quota error so a rerun can
+resume). Each record's `resolved_model` holds the exact model ID the CLI
+reported, and `provenance.jsonl` records the CLI version per run.
+
+Every call is `claude -p` launched from an empty temporary folder with
+`--system-prompt ""`, `--tools ""`, `--setting-sources ""`,
+`--strict-mcp-config`, `--exclude-dynamic-system-prompt-sections`,
+`--max-turns 1` and `--no-session-persistence`. That is as unprimed as the CLI
+gets. Captured request bodies (Claude Code 2.1.318, 2026-11-05) show what the
+model still sees after those flags, and this is the main caveat for citing
+results from this path:
+
+- a one-line system prompt, "You are a Claude agent, built on Anthropic's
+  Claude Agent SDK";
+- an environment block naming the working directory, OS, shell, model name,
+  knowledge cutoff and today's date;
+- a reminder carrying the logged-in account's email address;
+- adaptive extended thinking stays on (not switchable from the CLI), so the
+  model may reason before answering; only the visible answer is judged;
+- no tools, no CLAUDE.md, no MCP servers, no settings.
+
+Total hidden context is about 660 tokens. The same command launched from
+inside a project folder loaded that project's CLAUDE.md files and MCP tool
+definitions (52,000 tokens in one check), which is why the runner uses an
+empty temporary folder; do not move that.
+
+Other differences from the API runner: sampling parameters are not
+exposed, `max_output_tokens` is applied through the
+`CLAUDE_CODE_MAX_OUTPUT_TOKENS` environment variable, the judge is a Claude
+model rather than `gpt-4.1` (so a Claude run judging Claude responses is
+self-judging; the verbatim-evidence check keeps it mechanical, but say so when
+reporting), and usage is charged against the subscription's rate windows
+rather than billed per token (`total_cost_usd` in the records is the
+list-price equivalent the CLI reports, not money spent). Prompts travel to the
+CLI as a command-line argument because stdin mangles non-ASCII text on
+Windows; a response longer than the command-line limit fails loudly and is
+logged to `errors.jsonl`.
+
+On Windows, run both scripts with `PYTHONUTF8=1` set; the report script reads
+the historical JSON with the default locale encoding otherwise and stops on a
+curly quote.
+
+Tests: `python -m unittest discover -s tests` (the Claude backend tests use a
+fake CLI and make no calls).
+
 ## Experiment files
 
 - `experiments/idiom_surprise_party.json`: default idiom usage question.
