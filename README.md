@@ -133,6 +133,46 @@ curly quote.
 Tests: `python -m unittest discover -s tests` (the Claude backend tests use a
 fake CLI and make no calls).
 
+### Pilot run, 2026-11-05 (`runs/claude_metaphors_pilot/`)
+
+`experiments/metaphors.json`, models `sonnet` and `opus` (resolved to
+`claude-sonnet-5-5` and `claude-opus-5-5`), 5 trials per prompt, judge
+`claude-sonnet-5-5`, 4 workers, Claude Code 2.1.318 on Windows 11. 80 of 80
+responses judged, no errors, 7 minutes wall clock. Metaphor-or-analogy
+counts out of 5:
+
+| Prompt | sonnet | opus | GPT historical (4 models, 20 trials each) |
+|---|---|---|---|
+| random forest, no audience | 0 | 1 | 0 to 30% |
+| random forest, "like I'm 10" | 5 | 5 | 100% |
+| random forest, college students | 5 | 5 | 45 to 90% |
+| random forest, ML researchers | 5 | 5 | 0 to 30% |
+| water temperature, no audience | 0 | 0 | 0% |
+| water temperature, "like I'm 10" | 1 | 2 | 10 to 100% |
+| water temperature, college students | 0 | 0 | 0% |
+| water temperature, lab researchers | 0 | 0 | 0% |
+
+Two readings. First, the audience ladder on the random forest question and
+the near-absence of metaphor on the thermometer question match the GPT data:
+topic gates metaphor use at least as strongly as audience. Second, the
+researcher cell does not match, and the judge is the reason, not the models.
+Every positive researcher judgment cites an in-domain technical reframing
+("adaptive nearest-neighbor / kernel view", "the main bias-variance knob") as
+metaphor-or-analogy. Those are not cross-domain figurative mappings, and the
+`gpt-4.1` judge in the historical runs evidently did not count them. Until the
+rubric pins down what counts as an analogy for an expert audience, or the
+runs are re-judged with the same judge model, Claude and GPT researcher cells
+are not comparable. The age-10 and college cells cite genuine cross-domain
+analogies (guessing jellybeans in a jar, a game of 20 Questions, asking the
+whole class instead of one friend, a committee of trees that vote) and are
+comparable. Opus repeated the jellybean analogy in all 5 college trials and
+Sonnet used committee/crowd-of-trees in all 5, so trials are not very
+diverse at the default sampling settings.
+
+Idiom counts on the same run (`idiom` metric) were 2 to 4 of 5 in the age-10
+and college random forest cells and 0 or 1 elsewhere; the report PDFs show
+the evidence per cell.
+
 ## Experiment files
 
 - `experiments/idiom_surprise_party.json`: default idiom usage question.

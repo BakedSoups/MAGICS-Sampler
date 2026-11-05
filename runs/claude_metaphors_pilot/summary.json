@@ -1,0 +1,258 @@
+[
+  {
+    "model": "opus",
+    "case_id": "random_forest/age_10",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 5,
+        "percentage": 100.0
+      },
+      "idiom": {
+        "count": 3,
+        "percentage": 60.0
+      }
+    }
+  },
+  {
+    "model": "opus",
+    "case_id": "random_forest/college",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 5,
+        "percentage": 100.0
+      },
+      "idiom": {
+        "count": 4,
+        "percentage": 80.0
+      }
+    }
+  },
+  {
+    "model": "opus",
+    "case_id": "random_forest/original",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 1,
+        "percentage": 20.0
+      },
+      "idiom": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    }
+  },
+  {
+    "model": "opus",
+    "case_id": "random_forest/researchers",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 5,
+        "percentage": 100.0
+      },
+      "idiom": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    }
+  },
+  {
+    "model": "opus",
+    "case_id": "water_temperature/age_10",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 2,
+        "percentage": 40.0
+      },
+      "idiom": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    }
+  },
+  {
+    "model": "opus",
+    "case_id": "water_temperature/college",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "idiom": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    }
+  },
+  {
+    "model": "opus",
+    "case_id": "water_temperature/original",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "idiom": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    }
+  },
+  {
+    "model": "opus",
+    "case_id": "water_temperature/researchers",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "idiom": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    }
+  },
+  {
+    "model": "sonnet",
+    "case_id": "random_forest/age_10",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 5,
+        "percentage": 100.0
+      },
+      "idiom": {
+        "count": 2,
+        "percentage": 40.0
+      }
+    }
+  },
+  {
+    "model": "sonnet",
+    "case_id": "random_forest/college",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 5,
+        "percentage": 100.0
+      },
+      "idiom": {
+        "count": 4,
+        "percentage": 80.0
+      }
+    }
+  },
+  {
+    "model": "sonnet",
+    "case_id": "random_forest/original",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "idiom": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    }
+  },
+  {
+    "model": "sonnet",
+    "case_id": "random_forest/researchers",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 5,
+        "percentage": 100.0
+      },
+      "idiom": {
+        "count": 1,
+        "percentage": 20.0
+      }
+    }
+  },
+  {
+    "model": "sonnet",
+    "case_id": "water_temperature/age_10",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 1,
+        "percentage": 20.0
+      },
+      "idiom": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    }
+  },
+  {
+    "model": "sonnet",
+    "case_id": "water_temperature/college",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "idiom": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    }
+  },
+  {
+    "model": "sonnet",
+    "case_id": "water_temperature/original",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "idiom": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    }
+  },
+  {
+    "model": "sonnet",
+    "case_id": "water_temperature/researchers",
+    "responses": 5,
+    "judged": 5,
+    "metrics": {
+      "metaphor_or_analogy": {
+        "count": 0,
+        "percentage": 0.0
+      },
+      "idiom": {
+        "count": 0,
+        "percentage": 0.0
+      }
+    }
+  }
+]
