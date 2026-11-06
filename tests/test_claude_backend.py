@@ -69,7 +69,10 @@ class ClaudeBackendTests(unittest.TestCase):
             self.assertIn(flag, cmd)
         self.assertEqual(cmd[cmd.index("--tools") + 1], "")
         self.assertEqual(cmd[cmd.index("--system-prompt") + 1], "")
-        self.assertEqual(cmd[cmd.index("--max-turns") + 1], "1")
+        self.assertEqual(cmd[cmd.index("--max-turns") + 1], "2")  # structured output needs a tool turn
+        plain = backend.build_command("sonnet", "", "prompt?")
+        self.assertEqual(plain[plain.index("--max-turns") + 1], "1")
+        self.assertNotIn("--json-schema", plain)
 
 
 if __name__ == "__main__":

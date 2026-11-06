@@ -93,6 +93,9 @@ class ClaudeUnavailable(RuntimeError):
 def build_command(model, system_prompt, user_text, schema=None):
     cmd = [CLAUDE_BIN, *UNPRIMED_FLAGS, "--model", model, "--system-prompt", system_prompt]
     if schema is not None:
+        # Structured output is delivered through a hidden tool call, which can take a
+        # second turn; 4 of 320 judge calls in the full run died with error_max_turns at 1.
+        cmd[cmd.index("--max-turns") + 1] = "2"
         cmd += ["--json-schema", json.dumps(schema)]
     cmd.append(user_text)
     return cmd
