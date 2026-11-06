@@ -158,10 +158,11 @@ topic gates metaphor use at least as strongly as audience. Second, the
 researcher cell does not match, and the judge is the reason, not the models.
 Every positive researcher judgment cites an in-domain technical reframing
 ("adaptive nearest-neighbor / kernel view", "the main bias-variance knob") as
-metaphor-or-analogy. Those are not cross-domain figurative mappings, and the
-`gpt-4.1` judge in the historical runs evidently did not count them. Until the
-rubric pins down what counts as an analogy for an expert audience, or the
-runs are re-judged with the same judge model, Claude and GPT researcher cells
+metaphor-or-analogy. Those are not cross-domain figurative mappings, and whatever judge produced
+the historical counts (the transcribed JSON records the judge model and
+rubric as unknown) evidently did not count them. Until the rubric pins down
+what counts as an analogy for an expert audience, or both sets of responses
+are re-judged with the same judge and rubric, Claude and GPT researcher cells
 are not comparable. The age-10 and college cells cite genuine cross-domain
 analogies (guessing jellybeans in a jar, a game of 20 Questions, asking the
 whole class instead of one friend, a committee of trees that vote) and are
@@ -172,6 +173,50 @@ diverse at the default sampling settings.
 Idiom counts on the same run (`idiom` metric) were 2 to 4 of 5 in the age-10
 and college random forest cells and 0 or 1 elsewhere; the report PDFs show
 the evidence per cell.
+
+### Full run, 2026-11-05 (`runs/claude_metaphors_full/`)
+
+Same settings as the pilot with 20 trials per prompt: 320 responses, 320
+judgments, 29 minutes wall clock at 4 workers, list-price equivalent $11.95.
+Four judge calls failed with `error_max_turns` on the first pass (structured
+output can take a second turn); a rerun resumed them, and judge calls now get
+`--max-turns 2`. Metaphor-or-analogy percentage of 20 trials, with the
+historical GPT range (4 models, 20 trials each) for the same prompt:
+
+| Prompt | sonnet | opus | GPT historical |
+|---|---|---|---|
+| random forest, no audience | 20% | 30% | 0 to 30% |
+| random forest, "like I'm 10" | 100% | 100% | 100% |
+| random forest, college students | 100% | 100% | 45 to 90% |
+| random forest, ML researchers | 100% | 85% | 0 to 30% |
+| water temperature, no audience | 0% | 0% | 0% |
+| water temperature, "like I'm 10" | 40% | 40% | 10 to 100% |
+| water temperature, college students | 0% | 5% | 0% |
+| water temperature, lab researchers | 0% | 0% | 0% |
+
+Idiom percentages: random forest age-10 20% (sonnet) and 70% (opus), college
+85% (sonnet) and 40% (opus), every other cell 0 to 15%.
+
+The pilot readings hold at 20 trials. The researcher cell is still the
+Claude judge counting in-domain reframings ("adaptive nearest neighbors",
+"the main bias-variance knob"); the three Opus researcher responses judged
+negative were a citation list and a tightly technical summary. Trial
+diversity is low: Opus used the jellybean-jar analogy in 19 of 20 college
+responses, both models used "20 Questions" in 18 to 20 of 20 age-10
+responses, and Sonnet framed the forest as a team or committee in 11 of 20
+college responses.
+
+One judge-consistency observation to carry into the rubric work: in the
+Sonnet water age-10 cell, 12 of 20 responses describe water as tiny
+particles that jiggle faster when hot and a thermometer that "feels" it. The
+judge called that figurative in 8 of them (trials 11 to 15 and 18 to 20,
+rationale: "simplified explanatory mapping", "personifies the thermometer")
+and literal in the other 4 (trials 2, 8, 9 and 16, rationale: "literal
+how-to", "scare-quoted feels is a minor personification"), naming the same
+phrases both times. Simplified physics is not a cross-domain mapping, so the
+stricter reading looks right; either way, the 40% in that cell is judge
+noise as much as model behaviour, and borderline cells should be hand-checked
+from the records before being quoted.
 
 ## Experiment files
 

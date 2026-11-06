@@ -28,15 +28,16 @@ from run_experiment import RUBRIC, append, summarize, validate_judgment
 # Edit these settings, then run: python run_experiment_claude.py
 MODELS = [
     "sonnet",
+    "opus",
 ]
 EXPERIMENT = "experiments/metaphors.json"
 
 # The following settings are usually left unchanged.
-TRIALS = 1  # Use 20 for the full experiment.
+TRIALS = 20  # Use 1 for a smoke test.
 JUDGE_MODEL = "sonnet"
 MAX_OUTPUT_TOKENS = 4096
-OUTPUT_DIRECTORY = "runs/claude_metaphors_smoke"
-WORKERS = 3  # Parallel claude processes. Keep small; the subscription rate-limits.
+OUTPUT_DIRECTORY = "runs/claude_metaphors_full"
+WORKERS = 4  # Parallel claude processes. Keep small; the subscription rate-limits.
 TIMEOUT_SECONDS = 300
 DRY_RUN = False
 CLAUDE_BIN = os.environ.get("CLAUDE_BIN") or shutil.which("claude")
